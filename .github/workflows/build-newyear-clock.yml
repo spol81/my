@@ -38,11 +38,17 @@ jobs:
           path: NewYearClock/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publish public APK release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: newyear-clock-v1
-          name: Новогодние часы — APK
-          body: Установочный APK приложения «Зимняя сказка» для Android 10 и выше.
-          files: NewYearClock/app/build/outputs/apk/debug/app-debug.apk
-          make_latest: true
+      - name: Publish versioned APK without replacing previous releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.versionName // .elements[0].versionName' NewYearClock/app/build/outputs/apk/debug/output-metadata.json)
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          tag="newyear-clock-v$version"
+          file="WinterClock-$version.apk"
+          cp NewYearClock/app/build/outputs/apk/debug/app-debug.apk "$file"
+          gh release create "$tag" "$file" --target "$GITHUB_SHA" --latest \
+            --title "Зимняя сказка $version" \
+            --notes "Android 10 и выше. Отладочная сборка $version."

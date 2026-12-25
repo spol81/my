@@ -26,7 +26,7 @@ public class MainActivity extends Activity {
                 return prefs.getString("theme", "");
             }
             @android.webkit.JavascriptInterface public void saveTheme(String theme) {
-                if ("square".equals(theme) || "opera".equals(theme) || "city".equals(theme) || "night".equals(theme) || "deer".equals(theme)) {
+                if ("party".equals(theme) || "sled".equals(theme) || "square".equals(theme) || "opera".equals(theme) || "city".equals(theme) || "night".equals(theme) || "deer".equals(theme)) {
                     prefs.edit().putString("theme", theme).commit();
                 }
             }

@@ -18,7 +18,7 @@ header{display:flex;align-items:center;justify-content:space-between;font:24px G
 #closeSkin{width:44px;height:44px;font-size:24px}
 .options{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .options button{grid-column:span 2}
-.options button:nth-child(4){grid-column:2/span 2}
+.options button:nth-child(7){grid-column:3/span 2}
 body[data-skin=square]{background-image:url(square.webp);background-position:center}
 body[data-skin=opera]{background-image:url(opera.webp);background-position:center}
 [data-skin=square] h1{background-image:url(night-title.webp)}
@@ -28,7 +28,7 @@ button[aria-pressed=true]{border:2px solid #ffdc94;color:#ffdc94}
 button[aria-pressed=true]:after{content:" ✓"}
 #choose{width:48px;height:48px;padding:10px;border-radius:50%;background:#090c12eb;color:white;border:1px solid #ffffff50}
 .options button{min-width:0;font-size:13px;overflow-wrap:anywhere}
-.options img{height:22vh}
+.options img{height:15vh}
 dialog{padding:12px}
 
 body[data-skin=deer]{background-image:url(deer.webp);background-position:center 55%}
@@ -46,6 +46,14 @@ h1{margin:0 auto;width:91%;height:18vh;background:center/contain no-repeat url(c
 .num{font:bold 3.8vh sans-serif-condensed,Arial,sans-serif;font-variant-numeric:tabular-nums}
 .label{font:bold 1.15vh Arial,sans-serif;letter-spacing:.5px}
 .sub{font-size:2vh;text-shadow:0 1px 5px black}
+body[data-skin=party]{background-image:url(party.webp)}
+body[data-skin=sled]{background-image:url(sled.webp)}
+body[data-skin=party],body[data-skin=sled]{background-size:100% 100%}
+[data-skin=party] h1,[data-skin=sled] h1{background:none}
+[data-skin=party] .sky,[data-skin=sled] .sky{background:none}
+dialog{max-height:92vh;overflow-y:auto}
+[data-skin=party] h1,[data-skin=sled] h1{height:15vh}
+[data-skin=party] .clock,[data-skin=sled] .clock{width:15.5vh;height:15.5vh}
 </style></head><body>
 <button id="choose" aria-haspopup="dialog" aria-label="Оформление"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2a10 10 0 100 20c4 0-3-7 4-7h2c7 0 4-13-6-13Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg></button>
 <dialog id="skins" aria-labelledby="heading">
@@ -56,11 +64,15 @@ h1{margin:0 auto;width:91%;height:18vh;background:center/contain no-repeat url(c
 <button data-id="city"><img src="city.webp" alt="">Зимний квартал</button>
 <button data-id="night"><img src="night.webp" alt="">Сибирская ночь</button>
 <button data-id="deer"><img src="deer.webp" alt="">Оленята</button>
+<button data-id="party"><img src="party.webp" alt="">Новогодний переполох</button>
+<button data-id="sled"><img src="sled.webp" alt="">Приключения на Оби</button>
 </div></dialog>
 <script>
 const picker=document.getElementById('skins'), choices=picker.querySelectorAll('[data-id]');
 function applySkin(id){
  document.body.dataset.skin=id;
+ const title=document.querySelector('h1');
+ if(title)title.setAttribute('aria-label',id==='party'||id==='sled'?'Новый год в НСК':'Зимняя сказка');
  choices.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.id===id)));
 }
 let initial='';
@@ -68,9 +80,10 @@ try{initial=window.ClockPreferences.readTheme()}catch(e){}
 const valid=id=>Array.from(choices).some(btn=>btn.dataset.id===id);
 if(!valid(initial)){
  try{initial=localStorage.getItem('skin')}catch(e){}
- if(!valid(initial)) initial='city';
+ if(!valid(initial)) initial='party';
  selectTheme(initial);
 }else applySkin(initial);
+document.addEventListener("DOMContentLoaded",()=>applySkin(document.body.dataset.skin));
 document.getElementById('choose').onclick=()=>picker.showModal();
 document.getElementById('closeSkin').onclick=()=>picker.close();
 function selectTheme(id){
