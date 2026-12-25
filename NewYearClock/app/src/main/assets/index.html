@@ -60,11 +60,32 @@ try{const saved=localStorage.getItem('skin');if(['night','city','deer'].includes
 applySkin(initial);
 document.getElementById('choose').onclick=()=>picker.showModal();
 document.getElementById('closeSkin').onclick=()=>picker.close();
+function selectTheme(id){
+ applySkin(id);
+ try{localStorage.setItem('skin',id)}catch(e){}
+}
 choices.forEach(btn=>btn.onclick=()=>{
- applySkin(btn.dataset.id);
- try{localStorage.setItem('skin',btn.dataset.id)}catch(e){}
+ selectTheme(btn.dataset.id);
  picker.close();
 });
+const order=Array.from(choices,btn=>btn.dataset.id);
+let start=null;
+document.addEventListener('touchstart',event=>{
+ start=null;
+ if(picker.open || event.touches.length!==1 || event.target.closest('button,dialog'))return;
+ const t=event.touches[0];
+ start={x:t.clientX,y:t.clientY};
+},{passive:true});
+document.addEventListener('touchcancel',()=>{start=null},{passive:true});
+document.addEventListener('touchend',event=>{
+ const from=start;
+ start=null;
+ if(!from || picker.open || event.touches.length || !event.changedTouches.length)return;
+ const t=event.changedTouches[0], dx=t.clientX-from.x, dy=t.clientY-from.y;
+ if(Math.abs(dx)<Math.max(45,innerWidth*.12) || Math.abs(dx)<Math.abs(dy)*1.5)return;
+ const index=order.indexOf(document.body.dataset.skin);
+ selectTheme(order[(index+(dx<0?1:-1)+order.length)%order.length]);
+},{passive:true});
 </script>
 <div class="sky"></div>
 <div class="snow" id="snow"></div>
