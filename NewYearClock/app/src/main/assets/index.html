@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07152b"><title>Новогодние часы</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,serif;color:#fff;background:radial-gradient(ellipse at 50% 30%,#315b83 0,#142d4b 38%,#07152b 78%);display:flex;align-items:center;justify-content:center;text-align:center}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 52%,#0a1c30 100%)}
+.moon{position:absolute;top:9%;right:15%;width:58px;height:58px;border-radius:50%;background:#fff5d6;box-shadow:0 0 35px 12px #fff4c455}
+.glow{position:absolute;bottom:20%;left:0;right:0;height:22%;background:linear-gradient(180deg,transparent,#9bcfff12);filter:blur(8px)}
+.city{position:absolute;bottom:0;left:0;right:0;height:26%;background:#0c2036;clip-path:polygon(0 30%,8% 30%,8% 12%,13% 12%,13% 35%,22% 35%,22% 5%,29% 5%,29% 30%,39% 30%,39% 17%,46% 17%,46% 34%,56% 34%,56% 0,64% 0,64% 30%,75% 30%,75% 12%,83% 12%,83% 35%,92% 35%,92% 18%,100% 18%,100% 100%,0 100%)}
+.tree{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;border-bottom:190px solid #0b573f;filter:drop-shadow(0 0 12px #37c98b55)}
+.tree:before,.tree:after{content:"";position:absolute;left:-57px;border-left:57px solid transparent;border-right:57px solid transparent;border-bottom:140px solid #13734e;top:48px}
+.tree:after{left:-39px;border-left:39px solid transparent;border-right:39px solid transparent;border-bottom:95px solid #1c8b5d;top:92px}
+.star{position:absolute;top:-18px;left:-11px;color:#ffe9a5;font-size:26px;text-shadow:0 0 18px #ffe9a5}
+.content{position:relative;z-index:3;width:100%;padding:22px 16px 14vh;text-shadow:0 2px 14px #0009}
+h1{font-size:clamp(27px,7vw,42px);font-weight:normal;margin:0 0 8px;color:#fff2c9}
+.sub{font-family:Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:11px;color:#c7e5ff;margin-bottom:30px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:auto}
+.unit{padding:14px 3px 11px;border:1px solid #d5ecff55;border-radius:13px;background:#d7edff16;backdrop-filter:blur(5px);box-shadow:inset 0 0 18px #fff1}
+.num{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(28px,8vw,46px);font-weight:300;color:#fff;line-height:1.15}
+.label{font-family:Arial,sans-serif;font-size:10px;letter-spacing:1px;color:#c6e5ff;margin-top:8px}
+.year{font-size:20px;color:#ffe7a8;margin-top:27px}
+.note{font-family:Arial,sans-serif;font-size:11px;color:#b9d5ed;margin-top:9px}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:2}
+.flake{position:absolute;top:-12px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(25px) rotate(360deg)}}
+@media(max-height:650px){.content{padding-bottom:8vh}.tree{transform:translateX(-50%) scale(.75);transform-origin:bottom}.sub{margin-bottom:18px}.year{margin-top:15px}}
+</style></head><body>
+<div class="sky"></div><div class="moon"></div><div class="glow"></div><div class="city"></div>
+<div class="tree"><span class="star">✦</span></div><div class="snow" id="snow"></div>
+<main class="content"><h1>Зимняя сказка</h1><div class="sub">До Нового года осталось</div>
+<div class="timer">
+<div class="unit"><div class="num" id="days">000</div><div class="label">ДНЕЙ</div></div>
+<div class="unit"><div class="num" id="hours">00</div><div class="label">ЧАСОВ</div></div>
+<div class="unit"><div class="num" id="mins">00</div><div class="label">МИНУТ</div></div>
+<div class="unit"><div class="num" id="secs">00</div><div class="label">СЕКУНД</div></div></div>
+<div class="year">✨ 2027 ✨</div><div class="note">Новосибирск · UTC+7</div></main>
+<script>
+const target=Date.parse('2027-01-01T00:00:00+07:00'),pad=n=>String(n).padStart(2,'0');
+function tick(){let ms=Math.max(0,target-Date.now()),s=Math.floor(ms/1000);
+document.getElementById('days').textContent=String(Math.floor(s/86400)).padStart(3,'0');
+document.getElementById('hours').textContent=pad(Math.floor(s%86400/3600));
+document.getElementById('mins').textContent=pad(Math.floor(s%3600/60));
+document.getElementById('secs').textContent=pad(s%60);
+if(ms===0)document.querySelector('.sub').textContent='С Новым 2027 годом!'}
+tick();setInterval(tick,1000);
+const box=document.getElementById('snow');for(let i=0;i<65;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(7+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';box.appendChild(f)}
+</script></body></html>
