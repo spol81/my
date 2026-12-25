@@ -5,18 +5,9 @@
 <style>
 :root{--ice:#dff4ff;--gold:#ffe5a0;--glass:rgba(222,242,255,.13)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{font-family:Georgia,serif;color:#fff;background:radial-gradient(ellipse at 50% 24%,#416b91 0,#203d5d 35%,#0b1c32 72%,#061222 100%);display:flex;align-items:center;justify-content:center;text-align:center}
-.sky{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 42%,rgba(5,17,31,.38) 75%,#071426 100%)}
-.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 30% 9%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 76% 16%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 88% 32%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 62% 7%,#fff 45%,transparent 60%);opacity:.75}
-.moon{position:absolute;top:8%;right:16%;width:58px;height:58px;border-radius:50%;background:#fff5d8;box-shadow:0 0 24px 8px #fff1c955,0 0 70px 22px #c5e7ff22}
-.halo{position:absolute;top:7%;left:50%;width:260px;height:260px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#a7d9ff20,transparent 68%)}
-.forest{position:absolute;bottom:0;left:0;right:0;height:39%;overflow:hidden}
-.pine{position:absolute;bottom:-4%;width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #0b352f;filter:drop-shadow(0 0 8px #a5e1e522)}
-.pine:before{content:"";position:absolute;left:calc(var(--w)*-.78);top:calc(var(--h)*.31);border-left:calc(var(--w)*.78) solid transparent;border-right:calc(var(--w)*.78) solid transparent;border-bottom:calc(var(--h)*.68) solid #12483d}
-.pine:after{content:"";position:absolute;left:calc(var(--w)*-.55);top:calc(var(--h)*.61);border-left:calc(var(--w)*.55) solid transparent;border-right:calc(var(--w)*.55) solid transparent;border-bottom:calc(var(--h)*.45) solid #1a5b49}
-.p1{left:-2%;--w:72px;--h:220px}.p2{left:12%;--w:48px;--h:155px;opacity:.8}.p3{right:1%;--w:82px;--h:250px}.p4{right:18%;--w:48px;--h:155px;opacity:.8}.p5{left:31%;--w:31px;--h:105px;opacity:.65}.p6{right:34%;--w:32px;--h:110px;opacity:.65}
-.snowbank{position:absolute;bottom:-8%;left:-10%;width:120%;height:22%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#d9efff 0,#a8cfe6 48%,#6e9dbd 100%);box-shadow:0 -10px 35px #d8f1ff33}
-.content{position:relative;z-index:4;width:100%;max-width:560px;padding:18px 17px 9vh;text-shadow:0 2px 14px #0009}
+body{font-family:Georgia,serif;color:#fff;background:#071426 url('night.webp') center 40% / cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center}
+.sky{position:absolute;inset:0;background:linear-gradient(#04102844,#03132a88 52%,transparent 78%)}
+.content{position:relative;z-index:4;width:100%;max-width:560px;padding:18px 17px 21vh;text-shadow:0 2px 14px #0009}
 .kicker{font-family:Arial,sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#c9e8ff;margin-bottom:8px}
 h1{font-size:clamp(29px,8vw,43px);font-weight:normal;margin:0;color:#fff1cf;text-shadow:0 0 22px #ffe4a655,0 3px 12px #0009}
 .clock-wrap{height:108px;display:flex;align-items:center;justify-content:center;margin:10px 0 9px}
@@ -30,7 +21,7 @@ h1{font-size:clamp(29px,8vw,43px);font-weight:normal;margin:0;color:#fff1cf;text
 .clock-caption{font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#d4eaff;margin-top:3px}
 .sub{font-family:Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;font-size:10px;color:#d6edff;margin:17px 0 13px}
 .timer{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:490px;margin:auto}
-.unit{padding:12px 2px 10px;border:1px solid #e3f3ff66;border-radius:14px;background:linear-gradient(145deg,#e7f6ff26,#b5dfff0c);backdrop-filter:blur(8px);box-shadow:inset 0 0 18px #fff1,0 8px 25px #020b1766}
+.unit{background-color:#071832aa;padding:12px 2px 10px;border:1px solid #e3f3ff66;border-radius:14px;background-image:linear-gradient(145deg,#e7f6ff26,#b5dfff0c);backdrop-filter:blur(8px);box-shadow:inset 0 0 18px #fff1,0 8px 25px #020b1766}
 .num{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(27px,7.8vw,43px);font-weight:300;color:#fff;line-height:1.1;text-shadow:0 0 14px #c7eaff88}
 .label{font-family:Arial,sans-serif;font-size:9px;letter-spacing:1.3px;color:#cce9ff;margin-top:7px}
 .year{font-size:19px;color:var(--gold);margin-top:17px;text-shadow:0 0 16px #ffdf8a66}
@@ -38,10 +29,9 @@ h1{font-size:clamp(29px,8vw,43px);font-weight:normal;margin:0;color:#fff1cf;text
 .snow{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .flake{position:absolute;top:-18px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
 @keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(18px,50vh,0) rotate(180deg)}100%{transform:translate3d(-12px,110vh,0) rotate(360deg)}}
-@media(max-height:700px){.content{padding:9px 14px 5vh}.clock-wrap{height:83px;margin:4px 0}.clock{transform:scale(.82)}.sub{margin:8px 0}.unit{padding:9px 2px}.year{margin-top:10px}}
+@media(max-height:700px){.content{padding:9px 14px 16vh}.clock-wrap{height:83px;margin:4px 0}.clock{transform:scale(.82)}.sub{margin:8px 0}.unit{padding:9px 2px}.year{margin-top:10px}}
 </style></head><body>
-<div class="sky"></div><div class="stars"></div><div class="moon"></div><div class="halo"></div>
-<div class="forest"><i class="pine p1"></i><i class="pine p2"></i><i class="pine p3"></i><i class="pine p4"></i><i class="pine p5"></i><i class="pine p6"></i><div class="snowbank"></div></div>
+<div class="sky"></div>
 <div class="snow" id="snow"></div>
 <main class="content">
 <div class="kicker">Сказка начинается здесь</div><h1>Зимняя сказка</h1>
