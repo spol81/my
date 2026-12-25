@@ -1,49 +1,81 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07152b"><title>Новогодние часы</title>
+<meta name="theme-color" content="#071426"><title>Зимняя сказка — Новогодние часы</title>
 <style>
+:root{--ice:#dff4ff;--gold:#ffe5a0;--glass:rgba(222,242,255,.13)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{font-family:Georgia,serif;color:#fff;background:radial-gradient(ellipse at 50% 30%,#315b83 0,#142d4b 38%,#07152b 78%);display:flex;align-items:center;justify-content:center;text-align:center}
-.sky{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 52%,#0a1c30 100%)}
-.moon{position:absolute;top:9%;right:15%;width:58px;height:58px;border-radius:50%;background:#fff5d6;box-shadow:0 0 35px 12px #fff4c455}
-.glow{position:absolute;bottom:20%;left:0;right:0;height:22%;background:linear-gradient(180deg,transparent,#9bcfff12);filter:blur(8px)}
-.city{position:absolute;bottom:0;left:0;right:0;height:26%;background:#0c2036;clip-path:polygon(0 30%,8% 30%,8% 12%,13% 12%,13% 35%,22% 35%,22% 5%,29% 5%,29% 30%,39% 30%,39% 17%,46% 17%,46% 34%,56% 34%,56% 0,64% 0,64% 30%,75% 30%,75% 12%,83% 12%,83% 35%,92% 35%,92% 18%,100% 18%,100% 100%,0 100%)}
-.tree{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;border-bottom:190px solid #0b573f;filter:drop-shadow(0 0 12px #37c98b55)}
-.tree:before,.tree:after{content:"";position:absolute;left:-57px;border-left:57px solid transparent;border-right:57px solid transparent;border-bottom:140px solid #13734e;top:48px}
-.tree:after{left:-39px;border-left:39px solid transparent;border-right:39px solid transparent;border-bottom:95px solid #1c8b5d;top:92px}
-.star{position:absolute;top:-18px;left:-11px;color:#ffe9a5;font-size:26px;text-shadow:0 0 18px #ffe9a5}
-.content{position:relative;z-index:3;width:100%;padding:22px 16px 14vh;text-shadow:0 2px 14px #0009}
-h1{font-size:clamp(27px,7vw,42px);font-weight:normal;margin:0 0 8px;color:#fff2c9}
-.sub{font-family:Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:11px;color:#c7e5ff;margin-bottom:30px}
-.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:auto}
-.unit{padding:14px 3px 11px;border:1px solid #d5ecff55;border-radius:13px;background:#d7edff16;backdrop-filter:blur(5px);box-shadow:inset 0 0 18px #fff1}
-.num{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(28px,8vw,46px);font-weight:300;color:#fff;line-height:1.15}
-.label{font-family:Arial,sans-serif;font-size:10px;letter-spacing:1px;color:#c6e5ff;margin-top:8px}
-.year{font-size:20px;color:#ffe7a8;margin-top:27px}
-.note{font-family:Arial,sans-serif;font-size:11px;color:#b9d5ed;margin-top:9px}
-.snow{position:absolute;inset:0;pointer-events:none;z-index:2}
-.flake{position:absolute;top:-12px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 8px #fff}
-@keyframes fall{to{transform:translateY(110vh) translateX(25px) rotate(360deg)}}
-@media(max-height:650px){.content{padding-bottom:8vh}.tree{transform:translateX(-50%) scale(.75);transform-origin:bottom}.sub{margin-bottom:18px}.year{margin-top:15px}}
+body{font-family:Georgia,serif;color:#fff;background:radial-gradient(ellipse at 50% 24%,#416b91 0,#203d5d 35%,#0b1c32 72%,#061222 100%);display:flex;align-items:center;justify-content:center;text-align:center}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 42%,rgba(5,17,31,.38) 75%,#071426 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 30% 9%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 76% 16%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 88% 32%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 62% 7%,#fff 45%,transparent 60%);opacity:.75}
+.moon{position:absolute;top:8%;right:16%;width:58px;height:58px;border-radius:50%;background:#fff5d8;box-shadow:0 0 24px 8px #fff1c955,0 0 70px 22px #c5e7ff22}
+.halo{position:absolute;top:7%;left:50%;width:260px;height:260px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#a7d9ff20,transparent 68%)}
+.forest{position:absolute;bottom:0;left:0;right:0;height:39%;overflow:hidden}
+.pine{position:absolute;bottom:-4%;width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #0b352f;filter:drop-shadow(0 0 8px #a5e1e522)}
+.pine:before{content:"";position:absolute;left:calc(var(--w)*-.78);top:calc(var(--h)*.31);border-left:calc(var(--w)*.78) solid transparent;border-right:calc(var(--w)*.78) solid transparent;border-bottom:calc(var(--h)*.68) solid #12483d}
+.pine:after{content:"";position:absolute;left:calc(var(--w)*-.55);top:calc(var(--h)*.61);border-left:calc(var(--w)*.55) solid transparent;border-right:calc(var(--w)*.55) solid transparent;border-bottom:calc(var(--h)*.45) solid #1a5b49}
+.p1{left:-2%;--w:72px;--h:220px}.p2{left:12%;--w:48px;--h:155px;opacity:.8}.p3{right:1%;--w:82px;--h:250px}.p4{right:18%;--w:48px;--h:155px;opacity:.8}.p5{left:31%;--w:31px;--h:105px;opacity:.65}.p6{right:34%;--w:32px;--h:110px;opacity:.65}
+.snowbank{position:absolute;bottom:-8%;left:-10%;width:120%;height:22%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#d9efff 0,#a8cfe6 48%,#6e9dbd 100%);box-shadow:0 -10px 35px #d8f1ff33}
+.content{position:relative;z-index:4;width:100%;max-width:560px;padding:18px 17px 9vh;text-shadow:0 2px 14px #0009}
+.kicker{font-family:Arial,sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#c9e8ff;margin-bottom:8px}
+h1{font-size:clamp(29px,8vw,43px);font-weight:normal;margin:0;color:#fff1cf;text-shadow:0 0 22px #ffe4a655,0 3px 12px #0009}
+.clock-wrap{height:108px;display:flex;align-items:center;justify-content:center;margin:10px 0 9px}
+.clock{position:relative;width:94px;height:94px;border:2px solid #f6e5bb;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff7dd55,#b7d9ee22 62%,#122d48aa);box-shadow:0 0 0 5px #e6f4ff12,0 0 28px #d5edff55,inset 0 0 18px #fff4}
+.clock:before{content:"";position:absolute;inset:7px;border:1px solid #fff9;border-radius:50%}
+.tick{position:absolute;left:50%;top:10px;width:2px;height:7px;background:#fff0c8;transform-origin:50% 37px}
+.t1{transform:translateX(-50%) rotate(0deg)}.t2{transform:translateX(-50%) rotate(30deg)}.t3{transform:translateX(-50%) rotate(60deg)}.t4{transform:translateX(-50%) rotate(90deg)}.t5{transform:translateX(-50%) rotate(120deg)}.t6{transform:translateX(-50%) rotate(150deg)}.t7{transform:translateX(-50%) rotate(180deg)}.t8{transform:translateX(-50%) rotate(210deg)}.t9{transform:translateX(-50%) rotate(240deg)}.t10{transform:translateX(-50%) rotate(270deg)}.t11{transform:translateX(-50%) rotate(300deg)}.t12{transform:translateX(-50%) rotate(330deg)}
+.hand{position:absolute;left:50%;bottom:50%;width:3px;border-radius:4px;background:#fff4d4;transform-origin:50% 100%;box-shadow:0 0 5px #fff8}
+.hour{height:23px;transform:translateX(-50%) rotate(35deg)}.minute{height:31px;transform:translateX(-50%) rotate(120deg);width:2px}.second{height:34px;background:#f2bd72;width:1px;transform:translateX(-50%) rotate(0deg)}
+.pin{position:absolute;left:50%;top:50%;width:7px;height:7px;background:#ffe4a0;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 9px #ffe4a0}
+.clock-caption{font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#d4eaff;margin-top:3px}
+.sub{font-family:Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;font-size:10px;color:#d6edff;margin:17px 0 13px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:490px;margin:auto}
+.unit{padding:12px 2px 10px;border:1px solid #e3f3ff66;border-radius:14px;background:linear-gradient(145deg,#e7f6ff26,#b5dfff0c);backdrop-filter:blur(8px);box-shadow:inset 0 0 18px #fff1,0 8px 25px #020b1766}
+.num{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(27px,7.8vw,43px);font-weight:300;color:#fff;line-height:1.1;text-shadow:0 0 14px #c7eaff88}
+.label{font-family:Arial,sans-serif;font-size:9px;letter-spacing:1.3px;color:#cce9ff;margin-top:7px}
+.year{font-size:19px;color:var(--gold);margin-top:17px;text-shadow:0 0 16px #ffdf8a66}
+.note{font-family:Arial,sans-serif;font-size:10px;letter-spacing:1px;color:#c2dced;margin-top:6px}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.flake{position:absolute;top:-18px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(18px,50vh,0) rotate(180deg)}100%{transform:translate3d(-12px,110vh,0) rotate(360deg)}}
+@media(max-height:700px){.content{padding:9px 14px 5vh}.clock-wrap{height:83px;margin:4px 0}.clock{transform:scale(.82)}.sub{margin:8px 0}.unit{padding:9px 2px}.year{margin-top:10px}}
 </style></head><body>
-<div class="sky"></div><div class="moon"></div><div class="glow"></div><div class="city"></div>
-<div class="tree"><span class="star">✦</span></div><div class="snow" id="snow"></div>
-<main class="content"><h1>Зимняя сказка</h1><div class="sub">До Нового года осталось</div>
+<div class="sky"></div><div class="stars"></div><div class="moon"></div><div class="halo"></div>
+<div class="forest"><i class="pine p1"></i><i class="pine p2"></i><i class="pine p3"></i><i class="pine p4"></i><i class="pine p5"></i><i class="pine p6"></i><div class="snowbank"></div></div>
+<div class="snow" id="snow"></div>
+<main class="content">
+<div class="kicker">Сказка начинается здесь</div><h1>Зимняя сказка</h1>
+<div class="clock-wrap"><div><div class="clock" aria-label="Часы Новосибирска">
+<i class="tick t1"></i><i class="tick t2"></i><i class="tick t3"></i><i class="tick t4"></i><i class="tick t5"></i><i class="tick t6"></i><i class="tick t7"></i><i class="tick t8"></i><i class="tick t9"></i><i class="tick t10"></i><i class="tick t11"></i><i class="tick t12"></i>
+<i class="hand hour" id="hourHand"></i><i class="hand minute" id="minuteHand"></i><i class="hand second" id="secondHand"></i><i class="pin"></i>
+</div><div class="clock-caption" id="localTime">НОВОСИБИРСК · UTC+7</div></div></div>
+<div class="sub">До Нового года осталось</div>
 <div class="timer">
 <div class="unit"><div class="num" id="days">000</div><div class="label">ДНЕЙ</div></div>
 <div class="unit"><div class="num" id="hours">00</div><div class="label">ЧАСОВ</div></div>
 <div class="unit"><div class="num" id="mins">00</div><div class="label">МИНУТ</div></div>
 <div class="unit"><div class="num" id="secs">00</div><div class="label">СЕКУНД</div></div></div>
-<div class="year">✨ 2027 ✨</div><div class="note">Новосибирск · UTC+7</div></main>
+<div class="year">✦ 2027 ✦</div><div class="note">Пусть сбудутся самые добрые желания</div>
+</main>
 <script>
 const target=Date.parse('2027-01-01T00:00:00+07:00'),pad=n=>String(n).padStart(2,'0');
-function tick(){let ms=Math.max(0,target-Date.now()),s=Math.floor(ms/1000);
-document.getElementById('days').textContent=String(Math.floor(s/86400)).padStart(3,'0');
-document.getElementById('hours').textContent=pad(Math.floor(s%86400/3600));
-document.getElementById('mins').textContent=pad(Math.floor(s%3600/60));
-document.getElementById('secs').textContent=pad(s%60);
-if(ms===0)document.querySelector('.sub').textContent='С Новым 2027 годом!'}
+const fmt=new Intl.DateTimeFormat('ru-RU',{timeZone:'Asia/Novosibirsk',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function tick(){
+ const now=new Date(),parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Novosibirsk',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(now);
+ const v={};parts.forEach(p=>{v[p.type]=Number(p.value)});
+ const h=v.hour%12,m=v.minute,s=v.second;
+ document.getElementById('hourHand').style.transform='translateX(-50%) rotate('+(h*30+m*.5)+'deg)';
+ document.getElementById('minuteHand').style.transform='translateX(-50%) rotate('+(m*6+s*.1)+'deg)';
+ document.getElementById('secondHand').style.transform='translateX(-50%) rotate('+(s*6)+'deg)';
+ document.getElementById('localTime').textContent='НОВОСИБИРСК · '+fmt.format(now);
+ let ms=Math.max(0,target-Date.now()),left=Math.floor(ms/1000);
+ document.getElementById('days').textContent=String(Math.floor(left/86400)).padStart(3,'0');
+ document.getElementById('hours').textContent=pad(Math.floor(left%86400/3600));
+ document.getElementById('mins').textContent=pad(Math.floor(left%3600/60));
+ document.getElementById('secs').textContent=pad(left%60);
+ if(ms===0)document.querySelector('.sub').textContent='С Новым 2027 годом!';
+}
 tick();setInterval(tick,1000);
-const box=document.getElementById('snow');for(let i=0;i<65;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(7+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';box.appendChild(f)}
+const box=document.getElementById('snow');
+for(let i=0;i<78;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.45?'❄':'✧';f.style.left=Math.random()*100+'%';f.style.fontSize=(7+Math.random()*15)+'px';f.style.animationDuration=(8+Math.random()*15)+'s';f.style.animationDelay=(-Math.random()*22)+'s';box.appendChild(f)}
 </script></body></html>
