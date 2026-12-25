@@ -30,7 +30,49 @@ h1{font-size:clamp(29px,8vw,43px);font-weight:normal;margin:0;color:#fff1cf;text
 .flake{position:absolute;top:-18px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
 @keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(18px,50vh,0) rotate(180deg)}100%{transform:translate3d(-12px,110vh,0) rotate(360deg)}}
 @media(max-height:700px){.content{padding:9px 14px 16vh}.clock-wrap{height:83px;margin:4px 0}.clock{transform:scale(.82)}.sub{margin:8px 0}.unit{padding:9px 2px}.year{margin-top:10px}}
+button,dialog{color:#fff;font:15px Arial,sans-serif;background:#09192ef5;border:1px solid #ffe6ad88;border-radius:22px}
+#choose{position:absolute;z-index:6;bottom:4vh;right:5vw;height:46px;padding:0 18px;color:#ffe6ad}
+dialog{padding:18px;width:92%;max-width:410px}
+dialog::backdrop{background:#010916bb}
+header{display:flex;align-items:center;justify-content:space-between;font:24px Georgia,serif;color:#ffebc5;margin-bottom:12px}
+#closeSkin{width:44px;height:44px;font-size:24px}
+.options{display:flex;gap:10px}
+.options button{flex:1;padding:5px 5px 12px;border-radius:16px;font-size:14px}
+.options img{width:100%;height:34vh;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
+button[aria-pressed=true]{border:2px solid #ffdc94;color:#ffdc94}
+button[aria-pressed=true]:after{content:" ✓"}
+body[data-skin=deer]{background-image:url(deer.webp);background-position:center 55%}
+[data-skin=deer] .sky{background:linear-gradient(#04122b44,#04122b88 42%,transparent 66%)}
+[data-skin=deer] .unit{background:linear-gradient(#982839df,#651227eb);border-color:#ffdc94aa}
+[data-skin=deer] .label{color:#ffebc5}
+[data-skin=deer] .content{position:absolute;top:6vh;padding:0 14px}
+[data-skin=deer] .note,[data-skin=deer] .kicker{display:none}
+@media(max-height:740px){[data-skin=deer] .year{display:none}[data-skin=deer] .content{top:4vh}}
 </style></head><body>
+<button id="choose" aria-haspopup="dialog">✧ Скины</button>
+<dialog id="skins" aria-labelledby="heading">
+<header><span id="heading">Выберите скин</span><button id="closeSkin" aria-label="Закрыть">×</button></header>
+<div class="options">
+<button data-id="night"><img src="night.webp" alt="">Сибирская ночь</button>
+<button data-id="deer"><img src="deer.webp" alt="">Оленята</button>
+</div></dialog>
+<script>
+const picker=document.getElementById('skins'), choices=picker.querySelectorAll('[data-id]');
+function applySkin(id){
+ document.body.dataset.skin=id;
+ choices.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.id===id)));
+}
+let initial='deer';
+try{if(localStorage.getItem('skin')==='night')initial='night'}catch(e){}
+applySkin(initial);
+document.getElementById('choose').onclick=()=>picker.showModal();
+document.getElementById('closeSkin').onclick=()=>picker.close();
+choices.forEach(btn=>btn.onclick=()=>{
+ applySkin(btn.dataset.id);
+ try{localStorage.setItem('skin',btn.dataset.id)}catch(e){}
+ picker.close();
+});
+</script>
 <div class="sky"></div>
 <div class="snow" id="snow"></div>
 <main class="content">
