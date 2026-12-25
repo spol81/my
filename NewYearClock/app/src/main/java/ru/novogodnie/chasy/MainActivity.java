@@ -20,6 +20,17 @@ public class MainActivity extends Activity {
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        android.content.SharedPreferences prefs = getSharedPreferences("clock", MODE_PRIVATE);
+        web.addJavascriptInterface(new Object() {
+            @android.webkit.JavascriptInterface public String readTheme() {
+                return prefs.getString("theme", "");
+            }
+            @android.webkit.JavascriptInterface public void saveTheme(String theme) {
+                if ("square".equals(theme) || "opera".equals(theme) || "city".equals(theme) || "night".equals(theme) || "deer".equals(theme)) {
+                    prefs.edit().putString("theme", theme).commit();
+                }
+            }
+        }, "ClockPreferences");
         web.loadUrl("file:///android_asset/index.html");
         setContentView(web);
     }

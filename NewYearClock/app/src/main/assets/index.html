@@ -16,14 +16,19 @@ dialog{padding:18px;width:92%;max-width:410px}
 dialog::backdrop{background:#010916bb}
 header{display:flex;align-items:center;justify-content:space-between;font:24px Georgia,serif;color:#ffebc5;margin-bottom:12px}
 #closeSkin{width:44px;height:44px;font-size:24px}
-.options{display:flex;gap:10px}
+.options{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.options button{grid-column:span 2}
+.options button:nth-child(4){grid-column:2/span 2}
+body[data-skin=square]{background-image:url(square.webp);background-position:center}
+body[data-skin=opera]{background-image:url(opera.webp);background-position:center}
+[data-skin=square] h1{background-image:url(night-title.webp)}
 .options button{flex:1;padding:5px 5px 12px;border-radius:16px;font-size:14px}
 .options img{width:100%;height:34vh;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
 button[aria-pressed=true]{border:2px solid #ffdc94;color:#ffdc94}
 button[aria-pressed=true]:after{content:" ✓"}
 #choose{width:48px;height:48px;padding:10px;border-radius:50%;background:#090c12eb;color:white;border:1px solid #ffffff50}
 .options button{min-width:0;font-size:13px;overflow-wrap:anywhere}
-.options img{height:26vh}
+.options img{height:22vh}
 dialog{padding:12px}
 
 body[data-skin=deer]{background-image:url(deer.webp);background-position:center 55%}
@@ -45,7 +50,10 @@ h1{margin:0 auto;width:91%;height:18vh;background:center/contain no-repeat url(c
 <button id="choose" aria-haspopup="dialog" aria-label="Оформление"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2a10 10 0 100 20c4 0-3-7 4-7h2c7 0 4-13-6-13Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg></button>
 <dialog id="skins" aria-labelledby="heading">
 <header><span id="heading">Оформление</span><button id="closeSkin" aria-label="Закрыть">×</button></header>
-<div class="options"><button data-id="city"><img src="city.webp" alt="">Зимний квартал</button>
+<div class="options">
+<button data-id="square"><img src="square.webp" alt="">Площадь с ёлкой</button>
+<button data-id="opera"><img src="opera.webp" alt="">Вечерний НОВАТ</button>
+<button data-id="city"><img src="city.webp" alt="">Зимний квартал</button>
 <button data-id="night"><img src="night.webp" alt="">Сибирская ночь</button>
 <button data-id="deer"><img src="deer.webp" alt="">Оленята</button>
 </div></dialog>
@@ -55,13 +63,19 @@ function applySkin(id){
  document.body.dataset.skin=id;
  choices.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.id===id)));
 }
-let initial='city';
-try{const saved=localStorage.getItem('skin');if(['night','city','deer'].includes(saved))initial=saved}catch(e){}
-applySkin(initial);
+let initial='';
+try{initial=window.ClockPreferences.readTheme()}catch(e){}
+const valid=id=>Array.from(choices).some(btn=>btn.dataset.id===id);
+if(!valid(initial)){
+ try{initial=localStorage.getItem('skin')}catch(e){}
+ if(!valid(initial)) initial='city';
+ selectTheme(initial);
+}else applySkin(initial);
 document.getElementById('choose').onclick=()=>picker.showModal();
 document.getElementById('closeSkin').onclick=()=>picker.close();
 function selectTheme(id){
  applySkin(id);
+ try{window.ClockPreferences.saveTheme(id)}catch(e){}
  try{localStorage.setItem('skin',id)}catch(e){}
 }
 choices.forEach(btn=>btn.onclick=()=>{
@@ -90,8 +104,8 @@ document.addEventListener('touchend',event=>{
 <div class="sky"></div>
 <div class="snow" id="snow"></div>
 <main class="content">
-<h1 aria-label="Зимняя сказка"></h1><div id="localTime">НОВОСИБИРСК</div>
-<svg class="clock" viewBox="0 0 200 200" aria-label="Часы Новосибирска">
+<h1 aria-label="Зимняя сказка"></h1><div id="localTime"></div>
+<svg class="clock" viewBox="0 0 200 200" aria-label="Местное время">
 <circle cx="100" cy="100" r="98" fill="#060c16" stroke="#394350"/>
 <path d="M3 100A97 97 0 0 1 100 3" fill="none" stroke="#00edff" stroke-width="5"/>
 <path d="M188 59A97 97 0 0 1 100 197" fill="none" stroke="#20ef45" stroke-width="5"/>
@@ -105,24 +119,23 @@ document.addEventListener('touchend',event=>{
 <div class="unit"><div class="num" id="secs">00</div><div class="label">СЕКУНД</div></div></div>
 </main>
 <script>
-const target=Date.parse('2027-01-01T00:00:00+07:00'),pad=n=>String(n).padStart(2,'0');
-const fmt=new Intl.DateTimeFormat('ru-RU',{timeZone:'Asia/Novosibirsk',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-function tick(){
- const now=new Date(),parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Novosibirsk',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(now);
- const v={};parts.forEach(p=>{v[p.type]=Number(p.value)});
- const h=v.hour%12,m=v.minute,s=v.second;
+const pad=n=>String(n).padStart(2,'0');
+function tick(now=new Date()){
+ const target=new Date(2027,0,1).getTime();
+ const hour=now.getHours(),h=hour%12,m=now.getMinutes(),s=now.getSeconds();
  document.getElementById('hourHand').style.transform='rotate('+(h*30+m*.5)+'deg)';
  document.getElementById('minuteHand').style.transform='rotate('+(m*6+s*.1)+'deg)';
  document.getElementById('secondHand').style.transform='rotate('+(s*6)+'deg)';
- document.getElementById('localTime').textContent='НОВОСИБИРСК · '+fmt.format(now);
- let ms=Math.max(0,target-Date.now()),left=Math.floor(ms/1000);
+ document.getElementById('localTime').textContent=[hour,m,s].map(pad).join(':');
+ let ms=Math.max(0,target-now.getTime()),left=Math.floor(ms/1000);
  document.getElementById('days').textContent=String(Math.floor(left/86400)).padStart(2,'0');
  document.getElementById('hours').textContent=pad(Math.floor(left%86400/3600));
  document.getElementById('mins').textContent=pad(Math.floor(left%3600/60));
  document.getElementById('secs').textContent=pad(left%60);
- if(ms===0)document.querySelector('.sub').textContent='С Новым 2027 годом!';
+ document.querySelector('.sub').textContent=ms===0?'С Новым 2027 годом!':'';
 }
 tick();setInterval(tick,1000);
+document.addEventListener('visibilitychange',()=>tick());
 const box=document.getElementById('snow');
 for(let i=0;i<78;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.45?'❄':'✧';f.style.left=Math.random()*100+'%';f.style.fontSize=(7+Math.random()*15)+'px';f.style.animationDuration=(8+Math.random()*15)+'s';f.style.animationDelay=(-Math.random()*22)+'s';box.appendChild(f)}
 </script></body></html>
