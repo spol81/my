@@ -22,6 +22,9 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         android.content.SharedPreferences prefs = getSharedPreferences("clock", MODE_PRIVATE);
         web.addJavascriptInterface(new Object() {
+            @android.webkit.JavascriptInterface public void feedback() {
+                web.post(() -> web.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK));
+            }
             @android.webkit.JavascriptInterface public String readTheme() {
                 return prefs.getString("theme", "");
             }

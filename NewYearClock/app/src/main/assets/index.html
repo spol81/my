@@ -5,7 +5,7 @@
 <style>
 :root{--ice:#dff4ff;--gold:#ffe5a0;--glass:rgba(222,242,255,.13)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{font-family:Georgia,serif;color:#fff;background:#071426 url('night.webp') center 40% / cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center}
+body{font-family:Georgia,serif;color:#fff;background:#071426;user-select:none;display:flex;align-items:center;justify-content:center;text-align:center}
 .sky{position:absolute;inset:0;background:linear-gradient(#04102844,#03132a88 52%,transparent 78%)}
 .snow{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .flake{position:absolute;top:-18px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
@@ -19,9 +19,9 @@ header{display:flex;align-items:center;justify-content:space-between;font:24px G
 .options{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .options button{grid-column:span 2}
 .options button:nth-child(7){grid-column:3/span 2}
-body[data-skin=square]{background-image:url(square.webp);background-position:center}
-body[data-skin=opera]{background-image:url(opera.webp);background-position:center}
-[data-skin=square] h1{background-image:url(night-title.webp)}
+.scene[data-skin=square]{background-image:url(square.webp);background-position:center}
+.scene[data-skin=opera]{background-image:url(opera.webp);background-position:center}
+[data-skin=square] .heading{background-image:url(night-title.webp)}
 .options button{flex:1;padding:5px 5px 12px;border-radius:16px;font-size:14px}
 .options img{width:100%;height:34vh;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
 button[aria-pressed=true]{border:2px solid #ffdc94;color:#ffdc94}
@@ -31,13 +31,13 @@ button[aria-pressed=true]:after{content:" ✓"}
 .options img{height:15vh}
 dialog{padding:12px}
 
-body[data-skin=deer]{background-image:url(deer.webp);background-position:center 55%}
-body[data-skin=city]{background-image:url(city.webp);background-position:center}
+.scene[data-skin=deer]{background-image:url(deer.webp);background-position:center 55%}
+.scene[data-skin=city]{background-image:url(city.webp);background-position:center}
 .sky{background:linear-gradient(#02112899, #02112866 40%,transparent 60%)}
 .content{position:absolute;top:2vh;left:0;right:0;margin:auto;max-width:560px;z-index:4;font-family:Arial,sans-serif}
-h1{margin:0 auto;width:91%;height:18vh;background:center/contain no-repeat url(city-title.webp);filter:drop-shadow(0 2px 4px #0008)}
-[data-skin=night] h1{background-image:url(night-title.webp)}
-[data-skin=deer] h1{background-image:url(deer-title.webp)}
+.heading{margin:0 auto;width:91%;height:18vh;background:center/contain no-repeat url(city-title.webp);filter:drop-shadow(0 2px 4px #0008)}
+[data-skin=night] .heading{background-image:url(night-title.webp)}
+[data-skin=deer] .heading{background-image:url(deer-title.webp)}
 #localTime{font:bold 1.65vh Arial,sans-serif;letter-spacing:2px;line-height:3.5vh;text-shadow:0 2px 5px #000}
 .clock{display:block;width:19vh;height:19vh;margin:auto;filter:drop-shadow(0 3px 6px #0009)}
 .hand{transform-origin:50% 50%}
@@ -46,14 +46,17 @@ h1{margin:0 auto;width:91%;height:18vh;background:center/contain no-repeat url(c
 .num{font:bold 3.8vh sans-serif-condensed,Arial,sans-serif;font-variant-numeric:tabular-nums}
 .label{font:bold 1.15vh Arial,sans-serif;letter-spacing:.5px}
 .sub{font-size:2vh;text-shadow:0 1px 5px black}
-body[data-skin=party]{background-image:url(party.webp)}
-body[data-skin=sled]{background-image:url(sled.webp)}
-body[data-skin=party],body[data-skin=sled]{background-size:100% 100%}
-[data-skin=party] h1,[data-skin=sled] h1{background:none}
+.scene[data-skin=party]{background-image:url(party.webp)}
+.scene[data-skin=sled]{background-image:url(sled.webp)}
+.scene[data-skin=party],.scene[data-skin=sled]{background-size:100% 100%}
+[data-skin=party] .heading,[data-skin=sled] .heading{background:none}
 [data-skin=party] .sky,[data-skin=sled] .sky{background:none}
 dialog{max-height:92vh;overflow-y:auto}
-[data-skin=party] h1,[data-skin=sled] h1{height:15vh}
-[data-skin=party] .clock,[data-skin=sled] .clock{width:15.5vh;height:15.5vh}
+.scene{position:absolute;inset:0;background:#071426 url('night.webp') center 40% / cover no-repeat;pointer-events:none}
+.scene .heading{position:relative;top:2vh;max-width:510px;height:15vh}
+.content{top:17.5vh}
+.clock{width:16vh;height:16vh}
+#wave{position:absolute;left:-10vw;top:0;width:20vw;height:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 0 4px #74edff) drop-shadow(0 0 9px #047aff)}
 </style></head><body>
 <button id="choose" aria-haspopup="dialog" aria-label="Оформление"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2a10 10 0 100 20c4 0-3-7 4-7h2c7 0 4-13-6-13Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg></button>
 <dialog id="skins" aria-labelledby="heading">
@@ -67,11 +70,18 @@ dialog{max-height:92vh;overflow-y:auto}
 <button data-id="party"><img src="party.webp" alt="">Новогодний переполох</button>
 <button data-id="sled"><img src="sled.webp" alt="">Приключения на Оби</button>
 </div></dialog>
+<div id="scene" class="scene"><div class="sky"></div><div class="heading"></div></div>
+<div id="preview" class="scene" hidden aria-hidden="true"><div class="sky"></div><div class="heading"></div></div>
+<div id="wave" hidden aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 100 480" preserveAspectRatio="none">
+<polyline fill="none" stroke="#dcfaff" stroke-width="1.4" points="50.00,0 56.47,10 62.50,20 67.68,30 71.65,40 74.15,50 75.00,60 74.15,70 71.65,80 67.68,90 62.50,100 56.47,110 50.00,120 43.53,130 37.50,140 32.32,150 28.35,160 25.85,170 25.00,180 25.85,190 28.35,200 32.32,210 37.50,220 43.53,230 50.00,240 56.47,250 62.50,260 67.68,270 71.65,280 74.15,290 75.00,300 74.15,310 71.65,320 67.68,330 62.50,340 56.47,350 50.00,360 43.53,370 37.50,380 32.32,390 28.35,400 25.85,410 25.00,420 25.85,430 28.35,440 32.32,450 37.50,460 43.53,470 50.00,480"/>
+<circle cx="50.00" cy="0" r="1" fill="white"/><circle cx="53.92" cy="10" r="2" fill="white"/><circle cx="67.44" cy="20" r="3" fill="white"/><circle cx="60.68" cy="30" r="1" fill="white"/><circle cx="80.24" cy="40" r="2" fill="white"/><circle cx="64.53" cy="50" r="3" fill="white"/><circle cx="85.00" cy="60" r="1" fill="white"/><circle cx="64.43" cy="70" r="2" fill="white"/><circle cx="80.44" cy="80" r="3" fill="white"/><circle cx="60.39" cy="90" r="1" fill="white"/><circle cx="67.79" cy="100" r="2" fill="white"/><circle cx="53.52" cy="110" r="3" fill="white"/><circle cx="50.41" cy="120" r="1" fill="white"/><circle cx="45.69" cy="130" r="2" fill="white"/><circle cx="32.92" cy="140" r="3" fill="white"/><circle cx="39.02" cy="150" r="1" fill="white"/><circle cx="19.97" cy="160" r="2" fill="white"/><circle cx="35.35" cy="170" r="3" fill="white"/><circle cx="15.02" cy="180" r="1" fill="white"/><circle cx="35.66" cy="190" r="2" fill="white"/><circle cx="19.37" cy="200" r="3" fill="white"/><circle cx="39.88" cy="210" r="1" fill="white"/><circle cx="31.87" cy="220" r="2" fill="white"/><circle cx="46.86" cy="230" r="3" fill="white"/><circle cx="49.19" cy="240" r="1" fill="white"/><circle cx="54.71" cy="250" r="2" fill="white"/><circle cx="66.72" cy="260" r="3" fill="white"/><circle cx="61.28" cy="270" r="1" fill="white"/><circle cx="79.80" cy="280" r="2" fill="white"/><circle cx="64.79" cy="290" r="3" fill="white"/><circle cx="84.95" cy="300" r="1" fill="white"/><circle cx="64.27" cy="310" r="2" fill="white"/><circle cx="80.80" cy="320" r="3" fill="white"/><circle cx="59.86" cy="330" r="1" fill="white"/><circle cx="68.46" cy="340" r="2" fill="white"/><circle cx="52.76" cy="350" r="3" fill="white"/><circle cx="51.22" cy="360" r="1" fill="white"/><circle cx="44.89" cy="370" r="2" fill="white"/><circle cx="33.65" cy="380" r="3" fill="white"/><circle cx="38.40" cy="390" r="1" fill="white"/><circle cx="20.45" cy="400" r="2" fill="white"/><circle cx="35.06" cy="410" r="3" fill="white"/><circle cx="15.10" cy="420" r="1" fill="white"/><circle cx="35.78" cy="430" r="2" fill="white"/><circle cx="19.04" cy="440" r="3" fill="white"/><circle cx="40.39" cy="450" r="1" fill="white"/><circle cx="31.21" cy="460" r="2" fill="white"/><circle cx="47.62" cy="470" r="3" fill="white"/><circle cx="48.38" cy="480" r="1" fill="white"/>
+<text x="56.5" y="24" fill="white" font-size="12">❄</text><text x="68.1481456572267" y="74" fill="white" font-size="12">❄</text><text x="44" y="124" fill="white" font-size="12">❄</text><text x="19.851854342773294" y="174" fill="white" font-size="12">❄</text><text x="31.499999999999986" y="224" fill="white" font-size="12">❄</text><text x="61.67766952966369" y="274" fill="white" font-size="12">❄</text><text x="65.65063509461098" y="324" fill="white" font-size="12">❄</text><text x="37.529523872437" y="374" fill="white" font-size="12">❄</text><text x="19" y="424" fill="white" font-size="12">❄</text><text x="37.529523872436975" y="474" fill="white" font-size="12">❄</text></svg></div>
 <script>
 const picker=document.getElementById('skins'), choices=picker.querySelectorAll('[data-id]');
 function applySkin(id){
  document.body.dataset.skin=id;
- const title=document.querySelector('h1');
+ document.getElementById('scene').dataset.skin=id;
+ const title=document.getElementById("scene");
  if(title)title.setAttribute('aria-label',id==='party'||id==='sled'?'Новый год в НСК':'Зимняя сказка');
  choices.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.id===id)));
 }
@@ -84,7 +94,7 @@ if(!valid(initial)){
  selectTheme(initial);
 }else applySkin(initial);
 document.addEventListener("DOMContentLoaded",()=>applySkin(document.body.dataset.skin));
-document.getElementById('choose').onclick=()=>picker.showModal();
+document.getElementById('choose').onclick=()=>{if(!frame){reset();picker.showModal()}};
 document.getElementById('closeSkin').onclick=()=>picker.close();
 function selectTheme(id){
  applySkin(id);
@@ -96,28 +106,86 @@ choices.forEach(btn=>btn.onclick=()=>{
  picker.close();
 });
 const order=Array.from(choices,btn=>btn.dataset.id);
-let start=null;
-document.addEventListener('touchstart',event=>{
- start=null;
- if(picker.open || event.touches.length!==1 || event.target.closest('button,dialog'))return;
- const t=event.touches[0];
- start={x:t.clientX,y:t.clientY};
+const preview=document.getElementById('preview');
+const wave=document.getElementById('wave');
+let drag=null, frame=0, progress=0, direction=0;
+function neighbour(sign){
+ const i=order.indexOf(document.body.dataset.skin);
+ return order[(i+sign+order.length)%order.length];
+}
+function draw(sign,p){
+ progress=p;
+ if(direction!==sign){
+  direction=sign;
+  preview.dataset.skin=neighbour(sign);
+  preview.hidden=wave.hidden=false;
+ }
+ const edge=sign===1?100*(1-p):100*p;
+ const amp=Math.min(1,p*8,(1-p)*8);
+ const points=[];
+ for(let i=0;i<=48;i++){
+  const x=amp*5*Math.sin(i*Math.PI/12);
+  points.push((edge+x)+'% '+(i*100/48)+'%');
+ }
+ const side=sign===1?'100%':'0%';
+ preview.style.clipPath='polygon('+side+' 0%,'+points.join(',')+','+side+' 100%)';
+ wave.style.transform='translate3d('+edge+'vw,0,0) scaleX('+amp+')';
+ wave.style.opacity=amp;
+}
+function reset(){
+ cancelAnimationFrame(frame);
+ frame=0; direction=0; progress=0; drag=null;
+ preview.hidden=wave.hidden=true;
+}
+function finish(commit){
+ const from=progress, sign=direction;
+ const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:160+180*Math.abs(Number(commit)-from);
+ const t0=performance.now();
+ function step(t){
+  const u=duration?Math.min(1,Math.max(0,(t-t0)/duration)):1;
+  if(u<1){
+   draw(sign,from+(Number(commit)-from)*(1-(1-u)**3));
+   frame=requestAnimationFrame(step);
+  }else{
+   if(commit){
+    selectTheme(neighbour(sign));
+    try{window.ClockPreferences.feedback()}catch(e){}
+   }
+   reset();
+  }
+ }
+ frame=requestAnimationFrame(step);
+}
+document.addEventListener('touchstart',e=>{
+ if(frame)return;
+ if(e.touches.length!==1){reset();return}
+ if(picker.open||e.target.closest('button,dialog'))return;
+ const t=e.touches[0];
+ drag={x:t.clientX,y:t.clientY};
 },{passive:true});
-document.addEventListener('touchcancel',()=>{start=null},{passive:true});
-document.addEventListener('touchend',event=>{
- const from=start;
- start=null;
- if(!from || picker.open || event.touches.length || !event.changedTouches.length)return;
- const t=event.changedTouches[0], dx=t.clientX-from.x, dy=t.clientY-from.y;
- if(Math.abs(dx)<Math.max(45,innerWidth*.12) || Math.abs(dx)<Math.abs(dy)*1.5)return;
- const index=order.indexOf(document.body.dataset.skin);
- selectTheme(order[(index+(dx<0?1:-1)+order.length)%order.length]);
+function move(t){
+ const dx=t.clientX-drag.x,dy=t.clientY-drag.y;
+ if(!direction){
+  if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;
+  if(Math.abs(dx)<1.5*Math.abs(dy)){drag=null;return}
+ }
+ draw(dx<0?1:-1,Math.min(1,Math.abs(dx)/innerWidth));
+}
+document.addEventListener('touchmove',e=>{
+ if(drag && e.touches.length===1)move(e.touches[0]);
 },{passive:true});
+document.addEventListener('touchcancel',()=>{if(drag)reset()},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!drag)return;
+ if(e.changedTouches.length)move(e.changedTouches[0]);
+ drag=null;
+ if(direction)finish(progress>=Math.max(.12,45/innerWidth));
+},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&drag)reset()});
 </script>
-<div class="sky"></div>
 <div class="snow" id="snow"></div>
 <main class="content">
-<h1 aria-label="Зимняя сказка"></h1><div id="localTime"></div>
+<div id="localTime"></div>
 <svg class="clock" viewBox="0 0 200 200" aria-label="Местное время">
 <circle cx="100" cy="100" r="98" fill="#060c16" stroke="#394350"/>
 <path d="M3 100A97 97 0 0 1 100 3" fill="none" stroke="#00edff" stroke-width="5"/>
