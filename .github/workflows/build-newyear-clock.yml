@@ -2,6 +2,7 @@ name: Build New Year Clock APK
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'NewYearClock/**'
       - '.github/workflows/build-newyear-clock.yml'
@@ -11,6 +12,7 @@ permissions:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,27 +30,54 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-      - name: Build debug APK
+      - name: Build unsigned release APK
         working-directory: NewYearClock
-        run: gradle :app:assembleDebug
-      - name: Upload APK artifact
+        run: gradle :app:assembleRelease
+      - name: Sign release APK and verify certificate
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_SIGNING_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${ANDROID_KEYSTORE_B64:?Missing Android keystore secret}"
+          : "${ANDROID_KEYSTORE_PASSWORD:?Missing Android keystore password}"
+          : "${ANDROID_SIGNING_CERT_SHA256:?Missing expected signing certificate fingerprint}"
+          [[ "$ANDROID_SIGNING_CERT_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          keyfile="$(mktemp "$RUNNER_TEMP/winter-clock.XXXXXX.p12")"
+          aligned="$(mktemp "$RUNNER_TEMP/winter-clock.XXXXXX.apk")"
+          trap 'rm -f "$keyfile" "$aligned"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_B64" | base64 --decode > "$keyfile"
+          build_tools="$ANDROID_HOME/build-tools/35.0.0"
+          output="NewYearClock/app/build/outputs/apk/release"
+          "$build_tools/zipalign" -P 16 -f 4 "$output/app-release-unsigned.apk" "$aligned"
+          "$build_tools/apksigner" sign --ks "$keyfile" --ks-type PKCS12 \
+            --ks-key-alias winter-clock --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEYSTORE_PASSWORD --out "$output/app-release.apk" "$aligned"
+          "$build_tools/zipalign" -c -P 16 4 "$output/app-release.apk"
+          actual=$("$build_tools/apksigner" verify --verbose --print-certs "$output/app-release.apk" |
+            sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          [[ "$actual" == "$ANDROID_SIGNING_CERT_SHA256" ]]
+          echo "Confirmed signing certificate SHA-256: $actual"
+      - name: Upload signed APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: NovogodnieChasy-APK
-          path: NewYearClock/app/build/outputs/apk/debug/app-debug.apk
+          path: NewYearClock/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
       - name: Publish versioned APK without replacing previous releases
-        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          version=$(jq -er '.versionName // .elements[0].versionName' NewYearClock/app/build/outputs/apk/debug/output-metadata.json)
+          output="NewYearClock/app/build/outputs/apk/release"
+          version=$(jq -er '.versionName // .elements[0].versionName' "$output/output-metadata.json")
           [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
           tag="newyear-clock-v$version"
           file="WinterClock-$version.apk"
-          cp NewYearClock/app/build/outputs/apk/debug/app-debug.apk "$file"
+          cp "$output/app-release.apk" "$file"
           gh release create "$tag" "$file" --target "$GITHUB_SHA" --latest \
             --title "Зимняя сказка $version" \
-            --notes "Android 10 и выше. Отладочная сборка $version."
+            --notes "Android 10 и выше. Релизная сборка с постоянной подписью."
