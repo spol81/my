@@ -1,0 +1,29 @@
+name: Publish MoySpisok 0.5.2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-moyspisok-0.5.2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify signed package
+        run: |
+          set -eo pipefail
+          base64 -d MoySpisok/releases/0.5.2.apk.gz.b64 | gzip -dc > MoySpisok-0.5.2.apk
+          echo '476f217b909f09bfd88e23c75409d48c557f726e60cc37dcecb0a767c2e62d53  MoySpisok-0.5.2.apk' > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Publish and check public download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh release create moyspisok-v0.5.2 MoySpisok-0.5.2.apk --target "$GITHUB_SHA" --latest=false --title 'Мой список 0.5.2' --notes 'Android 10 и выше. Компактный список покупок, меню действий для каждого товара и закреплённая итоговая сумма.'
+          curl -fsSL --retry 4 --retry-all-errors https://github.com/spol81/my/releases/download/moyspisok-v0.5.2/MoySpisok-0.5.2.apk -o downloaded.apk
+          cmp MoySpisok-0.5.2.apk downloaded.apk
